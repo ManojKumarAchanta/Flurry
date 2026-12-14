@@ -1,0 +1,125 @@
+{
+  "name": "flurry",
+  "displayName": "Flurry",
+  "description": "A quiet winter night for VS Code: gentle snow that changes like real weather, and a cozy cabin that reacts to your coding.",
+  "version": "0.1.0",
+  "publisher": "flurry",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Themes"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "themes": [
+      {
+        "label": "Frostlight Night",
+        "uiTheme": "vs-dark",
+        "path": "./themes/frostlight.json"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "flurry",
+          "title": "Flurry",
+          "icon": "media/cabin-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "flurry": [
+        {
+          "type": "webview",
+          "id": "flurry.cabinView",
+          "name": "Winter Cabin"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "flurry.toggle",
+        "title": "Flurry: Toggle Snow"
+      },
+      {
+        "command": "flurry.menu",
+        "title": "Flurry: Open Menu"
+      },
+      {
+        "command": "flurry.setWeather",
+        "title": "Flurry: Change Weather"
+      }
+    ],
+    "configuration": {
+      "title": "Flurry",
+      "properties": {
+        "flurry.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Flurry winter effects."
+        },
+        "flurry.editorSnow": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show gentle falling snow over code editors."
+        },
+        "flurry.intensity": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "light",
+            "medium",
+            "heavy"
+          ],
+          "default": "auto",
+          "enumDescriptions": [
+            "Follow the current random weather state.",
+            "Light flurry (20 flakes).",
+            "Steady snow (45 flakes).",
+            "Heavy gust (80 flakes)."
+          ],
+          "description": "Snowfall intensity in the editor."
+        },
+        "flurry.calmWhileTyping": {
+          "type": "boolean",
+          "default": true,
+          "description": "Hide editor snow while typing and restore it after 5 seconds of rest."
+        },
+        "flurry.moments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable reactive cabin moments (aurora, sleigh, snowman)."
+        },
+        "flurry.yearRound": {
+          "type": "boolean",
+          "default": false,
+          "description": "Keep Flurry active all year instead of only December 1 to January 6."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "tsc -p tsconfig.test.json && node --test out-test/test/unit/*.test.js",
+    "test:e2e": "tsc -p tsconfig.test.json && node out-test/test/runTest.js",
+    "test": "npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.24.0",
+    "mocha": "^12.0.3",
+    "typescript": "^5.7.0"
+  }
+}
